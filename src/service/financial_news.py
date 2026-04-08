@@ -10,14 +10,9 @@ import json
 import time
 
 
-class NewsRetriever():
+class NewsAnalysis():
     def __init__(self, llm_client):
         self.llm = llm_client
-        self.news_tool = Tool(
-            name="NewsSearch",
-            func=self.search_news,
-            description="Searches financial news for a given company or industry in the last N days."
-        )
         self.event_tool = Tool(
             name="EventExtraction",
             func=self.extract_events,
@@ -34,7 +29,7 @@ class NewsRetriever():
             func=self.analyze_impact,
             description="Analyze the impact of financial events storyline."
         )
-        self.tools = [self.news_tool, self.event_tool, self.storyline_tool, self.impact_tool]
+        self.tools = [ self.event_tool, self.storyline_tool, self.impact_tool]
         self.agent = initialize_agent(
             tools=self.tools,
             llm=llm_client,
@@ -42,9 +37,7 @@ class NewsRetriever():
             verbose=True
         )
 
-    def run_agent_with_hallucination_check(self, user_query: str, max_iterations: int = 2):
-        # Step 1: Search news
-        news_json = self.search_news(user_query)
+    def run_agent_with_hallucination_check(self, user_query: str, news_json, max_iterations: int = 2):
 
         # Iterative loop: generate -> check hallucination -> fix
         for i in range(max_iterations):

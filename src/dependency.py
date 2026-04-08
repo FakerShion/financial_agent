@@ -14,3 +14,9 @@ def get_embedding(request: Request):
 
 def get_news_agent(request: Request):
     return request.app.state.financial_news_agent
+
+def get_news_retriever(request: Request):
+    return request.app.state.news_retriever
+
+def get_citation_agent(request: Request):
+    return request.app.state.citation_agent

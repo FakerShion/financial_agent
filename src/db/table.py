@@ -6,6 +6,7 @@ Base = declarative_base()
 class Memory(Base):
     __tablename__ = "Memory"
     id = Column(Integer, primary_key=True)
+    session_id = Column(String)
     user_id = Column(String(50))
     query = Column(Text)
     response = Column(Text)

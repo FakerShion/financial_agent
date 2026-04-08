@@ -22,7 +22,7 @@ class MariaClient():
 
     def get_memory(self, user_id):
         db = self.SessionLocal()
-        records = db.query(Memory).filter(Memory.user_id == user_id).all()
+        records = db.query(Memory).filter(Memory.user_id == user_id, Memory.se).all()
         print(records)
         db.close()
         return "\n".join([f"Q:{r.query} A:{r.response}" for r in records[-5:]])

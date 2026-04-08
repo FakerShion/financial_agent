@@ -45,7 +45,6 @@ def ask(req: QueryRequest,
         news_agent: NewsRetriever = Depends(get_news_agent)
         ):
     rewrite_chain = rewrite_prompt | llm
-    reason_chain = reason_prompt | llm
     eval_chain = eval_prompt | llm
     trace = {}
 
